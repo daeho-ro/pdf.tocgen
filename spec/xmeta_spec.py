@@ -1,5 +1,5 @@
 import os
-import fitz
+import pymupdf
 import toml
 
 from mamba import description, it, before
@@ -9,7 +9,7 @@ dirpath = os.path.dirname(os.path.abspath(__file__))
 
 with description("extract_meta:") as self:
     with before.all:
-        self.doc = fitz.open(os.path.join(dirpath, "files/level2.pdf"))
+        self.doc = pymupdf.open(os.path.join(dirpath, "files/level2.pdf"))
 
     with it("extracts metadata from pdf"):
         meta = extract_meta(self.doc, "Section One", 1)
@@ -78,7 +78,7 @@ with description("extract_meta:") as self:
 
 with description("dump_meta:") as self:
     with before.all:
-        self.doc = fitz.open(os.path.join(dirpath, "files/level2.pdf"))
+        self.doc = pymupdf.open(os.path.join(dirpath, "files/level2.pdf"))
         self.expected_meta = {
             'font': {
                 'name': 'CMBX12',
@@ -108,7 +108,7 @@ with description("dump_meta:") as self:
 
 with description("dump_toml:") as self:
     with before.all:
-        self.doc = fitz.open(os.path.join(dirpath, "files/level2.pdf"))
+        self.doc = pymupdf.open(os.path.join(dirpath, "files/level2.pdf"))
         self.expected_recipe = {
             'heading': [
                 {

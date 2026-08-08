@@ -1,5 +1,5 @@
 import os
-import fitz
+import pymupdf
 
 from mamba import description, it, before
 from fitzutils import ToCEntry
@@ -12,8 +12,8 @@ hastoc = os.path.join(dirpath, "files/hastoc.pdf")
 
 with description("read_toc") as self:
     with before.all:
-        self.doc = fitz.open(level2)
-        self.reference = fitz.open(hastoc)
+        self.doc = pymupdf.open(level2)
+        self.reference = pymupdf.open(hastoc)
         self.expect = [
             ToCEntry(level=1, title='Section One', pagenum=1, vpos=234.65998),
             ToCEntry(level=1, title='Section Two', pagenum=1, vpos=562.148),
@@ -50,8 +50,8 @@ with description("read_toc") as self:
 
 with description("write_toc") as self:
     with before.all:
-        self.doc = fitz.open(level2)
-        self.reference = fitz.open(hastoc)
+        self.doc = pymupdf.open(level2)
+        self.reference = pymupdf.open(hastoc)
         self.toc = [
             ToCEntry(level=1, title='Section One', pagenum=1),
             ToCEntry(level=1, title='Section Two', pagenum=1),

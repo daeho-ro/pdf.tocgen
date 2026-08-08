@@ -1,5 +1,5 @@
 import os
-import fitz
+import pymupdf
 import toml
 
 from mamba import description, it, before
@@ -10,7 +10,7 @@ dirpath = os.path.dirname(os.path.abspath(__file__))
 
 with description("gen_toc") as self:
     with before.all:
-        self.level2 = fitz.open(os.path.join(dirpath, "files/level2.pdf"))
+        self.level2 = pymupdf.open(os.path.join(dirpath, "files/level2.pdf"))
         self.level2_recipe = toml.load(
             open(os.path.join(dirpath, "files/level2_recipe.toml"))
         )
@@ -35,7 +35,7 @@ with description("gen_toc") as self:
                      pagenum=5, vpos=366.62347412109375)
         ]
 
-        self.onepage = fitz.open(os.path.join(dirpath, "files/onepage.pdf"))
+        self.onepage = pymupdf.open(os.path.join(dirpath, "files/onepage.pdf"))
         self.onepage_recipe = toml.load(
             open(os.path.join(dirpath, "files/onepage_recipe.toml"))
         )
@@ -110,7 +110,7 @@ with description("gen_toc") as self:
                      pagenum=1, vpos=550.7654418945312)
         ]
 
-        self.hardmode = fitz.open(os.path.join(dirpath, "files/hardmode.pdf"))
+        self.hardmode = pymupdf.open(os.path.join(dirpath, "files/hardmode.pdf"))
         self.hardmode_recipe = toml.load(
             open(os.path.join(dirpath, "files/hardmode_recipe.toml"))
         )

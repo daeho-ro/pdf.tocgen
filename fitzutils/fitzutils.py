@@ -1,10 +1,10 @@
 from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Optional, ContextManager, List, Tuple
-from fitz import Document
+from pymupdf import Document
 
 import sys
-import fitz
+import pymupdf
 import io
 import csv
 import chardet
@@ -24,7 +24,7 @@ def open_pdf(path: str,
       exit_on_error: if true, exit with error code 1 when error occurs
     """
     try:
-        doc = fitz.open(path)
+        doc = pymupdf.open(path)
     except Exception as e:
         if exit_on_error:
             print(f"error: fail to open {path}", file=sys.stderr)

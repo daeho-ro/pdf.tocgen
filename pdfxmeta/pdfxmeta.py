@@ -4,7 +4,7 @@ from toml.encoder import _dump_str, _dump_float
 
 import re
 
-from fitz import Document, Page
+from pymupdf import Document, Page
 from typing import Optional, List
 
 

@@ -1,7 +1,7 @@
 """Reading and writing table of contents from/to a pdf"""
 
 from typing import List
-from fitz import Document
+from pymupdf import Document
 from fitzutils import ToCEntry
 
 

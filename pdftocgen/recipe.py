@@ -4,7 +4,7 @@ from .filter import ToCFilter
 from fitzutils import ToCEntry
 from itertools import chain
 from collections import defaultdict
-from fitz import Document
+from pymupdf import Document
 
 
 class FoundGreedy(Exception):

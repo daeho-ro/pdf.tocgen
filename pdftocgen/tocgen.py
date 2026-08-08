@@ -1,4 +1,4 @@
-from fitz import Document
+from pymupdf import Document
 from typing import List
 from fitzutils import ToCEntry
 from .recipe import Recipe, extract_toc
